@@ -1,0 +1,15 @@
+abnamo-demo
+Copyright 2027 Benedikt Kromer, ArchSoft (https://archsoft.de)
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+backend/data/: products, customers and orders are based on the sample data of OpenUI5
+(https://github.com/UI5/openui5), Copyright SAP SE or an SAP affiliate company and OpenUI5
+contributors, licensed under the Apache License, Version 2.0.
+
+The tests use ui5-playwright-gherkin, which is licensed under the PolyForm Noncommercial License
+1.0.0. The apps and the server run without it.
+
+SAP and other SAP products and services mentioned are trademarks or registered trademarks of SAP SE
+in Germany and other countries. This project is independent and is not affiliated with, endorsed by
+or a partner of SAP SE. The start page is not the SAP Fiori launchpad.
