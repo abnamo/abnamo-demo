@@ -1,0 +1,16 @@
+[
+	{"ID": "1", "Name": "Chai", "Category": "Beverages", "Supplier": "New Orleans Cajun Delights", "Price": "8.00", "Currency": "EUR", "Stock": 39},
+	{"ID": "2", "Name": "Chang", "Category": "Beverages", "Supplier": "New Orleans Cajun Delights", "Price": "6.00", "Currency": "EUR", "Stock": 81},
+	{"ID": "3", "Name": "Aniseed Syrup", "Category": "Condiments", "Supplier": "Grandma Kelly's Homestead", "Price": "3.00", "Currency": "EUR", "Stock": 100},
+	{"ID": "4", "Name": "Schwarzwälder Kirschtorte", "Category": "Confections", "Supplier": "Grandma Kelly's Homestead", "Price": "19.00", "Currency": "EUR", "Stock": 2},
+	{"ID": "5", "Name": "Chef Anton's Cajun Seasoning", "Category": "Condiments", "Supplier": "Grandma Kelly's Homestead", "Price": "108.00", "Currency": "EUR", "Stock": 11},
+	{"ID": "6", "Name": "Chef Anton's Gumbo Mix", "Category": "Condiments", "Supplier": "Forêts d'érables", "Price": "18.00", "Currency": "EUR", "Stock": 21},
+	{"ID": "7", "Name": "Grandma's Boysenberry Spread", "Category": "Condiments", "Supplier": "Plutzer Lebensmittelgroßmärkte AG", "Price": "18.00", "Currency": "EUR", "Stock": 25},
+	{"ID": "8", "Name": "Uncle Bob's Organic Dried Pears", "Category": "Produce", "Supplier": "Lyngbysild", "Price": "35.00", "Currency": "EUR", "Stock": 29},
+	{"ID": "9", "Name": "Northwoods Cranberry Sauce", "Category": "Condiments", "Supplier": "Lyngbysild", "Price": "35.00", "Currency": "EUR", "Stock": 4},
+	{"ID": "10", "Name": "Mishi Kobe Niku", "Category": "Meat", "Supplier": "Plutzer Lebensmittelgroßmärkte AG", "Price": "130.00", "Currency": "EUR", "Stock": 40},
+	{"ID": "11", "Name": "Ikura", "Category": "Seafood", "Supplier": "Forêts d'érables", "Price": "13.00", "Currency": "EUR", "Stock": 4},
+	{"ID": "13", "Name": "Carnarvon Tigers", "Category": "Seafood", "Supplier": "Grandma Kelly's Homestead", "Price": "56.00", "Currency": "EUR", "Stock": 36},
+	{"ID": "14", "Name": "Teatime Chocolate Biscuits", "Category": "Confections", "Supplier": "Exotic Liquids", "Price": "7.00", "Currency": "EUR", "Stock": 21},
+	{"ID": "15", "Name": "Alice Mutton", "Category": "Meat", "Supplier": "Exotic Liquids", "Price": "75.00", "Currency": "EUR", "Stock": 90}
+]

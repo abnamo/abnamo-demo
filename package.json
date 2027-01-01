@@ -1,0 +1,40 @@
+{
+  "name": "abnamo-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three small UI5 apps with one backend, from order to payment: something to try UI tests on",
+  "license": "Apache-2.0",
+  "author": "Benedikt Kromer, ArchSoft (https://archsoft.de)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "build": "ui5 build --clean-dest",
+    "lint": "eslint . && ui5lint",
+    "pretest": "npm run build && bddgen",
+    "test": "ui5-playwright-gherkin coverage playwright test"
+  },
+  "dependencies": {
+    "@abnamo/openui5": "1.154.0",
+    "@sap-ux/fe-mockserver-core": "1.8.1",
+    "express": "^5"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@ui5/cli": "4.1.0",
+    "@ui5/linter": "^1.23.10",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "magic-string": "^1.5.4",
+    "monocart-coverage-reports": "3.3.3",
+    "playwright-bdd": "10.0.0",
+    "ui5-playwright-gherkin": "^0.3.17"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "coverage": {
+    "code": ["server.js", "backend", "webapp"],
+    "served": { "/": "webapp" }
+  }
+}

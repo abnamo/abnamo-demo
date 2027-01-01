@@ -1,0 +1,55 @@
+<mvc:View
+	controllerName="abnamo.demo.products.controller.Products"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+	<Page
+		title="{i18n>title}"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+		<IconTabBar expandable="false" select=".onFilter">
+			<items>
+				<IconTabFilter key="all" text="{i18n>all}" showAll="true"
+					count="{ path: '/Products/$count' }"/>
+				<IconTabSeparator/>
+				<IconTabFilter key="plenty" text="{i18n>plenty}" icon="sap-icon://message-success" iconColor="Positive"
+					count="{ path: '/Products/$count', parameters: { $filter: 'Stock ge 10' } }"/>
+				<IconTabFilter key="low" text="{i18n>low}" icon="sap-icon://message-warning" iconColor="Critical"
+					count="{ path: '/Products/$count', parameters: { $filter: 'Stock gt 0 and Stock lt 10' } }"/>
+				<IconTabFilter key="none" text="{i18n>none}" icon="sap-icon://message-error" iconColor="Negative"
+					count="{ path: '/Products/$count', parameters: { $filter: 'Stock eq 0' } }"/>
+			</items>
+			<content>
+				<Table
+					id="products"
+					mode="MultiSelect"
+					sticky="HeaderToolbar,ColumnHeaders"
+					selectionChange=".onSelectionChange"
+					items="{ path: '/Products', sorter: { path: 'Name' } }">
+					<headerToolbar>
+						<OverflowToolbar>
+							<Title text="{i18n>products}"/>
+							<ToolbarSpacer/>
+							<Button id="reorder" text="{i18n>reorder}" enabled="false" press=".onReorder"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column><Text text="{i18n>product}"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>supplier}"/></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true" hAlign="End"><Text text="{i18n>price}"/></Column>
+						<Column hAlign="End"><Text text="{i18n>stock}"/></Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<ObjectIdentifier title="{Name}"/>
+							<Text text="{Supplier}"/>
+							<ObjectNumber number="{Price}" unit="{Currency}"/>
+							<ObjectNumber
+								number="{Stock}"
+								state="{= %{Stock} >= 10 ? 'Success' : %{Stock} > 0 ? 'Warning' : 'Error' }"/>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</content>
+		</IconTabBar>
+	</Page>
+</mvc:View>

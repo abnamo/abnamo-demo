@@ -1,0 +1,44 @@
+<mvc:View
+	controllerName="abnamo.demo.shop.controller.Products"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+	displayBlock="true">
+	<Page
+		title="{i18n>title}"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+		<headerContent>
+			<Button
+				icon="sap-icon://cart"
+				text="{ parts: ['i18n>cartWithCount', 'cart>/count'], formatter: 'formatMessage' }"
+				press=".onCart"/>
+		</headerContent>
+		<Table
+			id="products"
+			sticky="HeaderToolbar,ColumnHeaders"
+			items="{ path: '/Products', sorter: { path: 'Name' } }">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>products}"/>
+					<ToolbarSpacer/>
+					<SearchField width="18rem" placeholder="{i18n>search}" search=".onSearch"/>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>product}"/></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>category}"/></Column>
+				<Column hAlign="End"><Text text="{i18n>price}"/></Column>
+				<Column hAlign="End" width="9rem"><Text text="{i18n>actions}"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem vAlign="Middle">
+					<ObjectIdentifier title="{Name}"/>
+					<Text text="{Category}"/>
+					<ObjectNumber number="{Price}" unit="{Currency}"/>
+					<Button text="{i18n>addToCart}" press=".onAdd"/>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</Page>
+</mvc:View>

@@ -1,0 +1,51 @@
+<mvc:View
+	controllerName="abnamo.demo.controller.Home"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+	<Page showHeader="false" class="sapUiContentPadding">
+		<MessageStrip text="{i18n>sampleData}" showIcon="true" class="sapUiSmallMarginBottom">
+			<link>
+				<Link text="{i18n>startOver}" href="./"/>
+			</link>
+		</MessageStrip>
+		<FlexBox wrap="Wrap">
+			<GenericTile
+				header="{i18n>shop}"
+				subheader="{i18n>shopDescription}"
+				url="#/shop"
+				press=".onApp('shop')"
+				class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+				<TileContent>
+					<ImageContent src="sap-icon://cart"/>
+				</TileContent>
+			</GenericTile>
+			<GenericTile
+				header="{i18n>orders}"
+				subheader="{i18n>ordersDescription}"
+				url="#/orders"
+				press=".onApp('orders')"
+				class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+				<TileContent footer="{i18n>newOrders}">
+					<NumericContent
+						icon="sap-icon://sales-order"
+						withMargin="false"
+						value="{ path: '/Orders/$count', parameters: { $filter: 'Status eq \'New\'' } }"/>
+				</TileContent>
+			</GenericTile>
+			<GenericTile
+				header="{i18n>products}"
+				subheader="{i18n>productsDescription}"
+				url="#/products"
+				press=".onApp('products')"
+				class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+				<TileContent footer="{i18n>lowStock}">
+					<NumericContent
+						icon="sap-icon://product"
+						withMargin="false"
+						value="{ path: '/Products/$count', parameters: { $filter: 'Stock lt 10' } }"/>
+				</TileContent>
+			</GenericTile>
+		</FlexBox>
+	</Page>
+</mvc:View>

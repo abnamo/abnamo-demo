@@ -1,0 +1,80 @@
+<mvc:View
+	controllerName="abnamo.demo.orders.controller.Order"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc"
+	core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+	displayBlock="true">
+	<Page
+		title="{ parts: ['i18n>orderWithNumber', 'ID'], formatter: 'formatMessage' }"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+		<headerContent>
+			<ObjectStatus text="{Status}" state="{= %{Status} === 'Paid' ? 'Success' : %{Status} === 'Shipped' ? 'Information' : 'None' }"/>
+		</headerContent>
+		<Panel headerText="{i18n>delivery}">
+			<form:Form>
+				<form:layout>
+					<form:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>customer}">
+								<Text text="{Customer}"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>address}">
+								<Text text="{Address}"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>city}">
+								<Text text="{PostalCode} {City}"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>country}">
+								<Text text="{Country}"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>orderDate}">
+								<Text text="{OrderDate}"/>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</Panel>
+		<Table items="{Items}" class="sapUiMediumMarginTop">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>products}"/>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>product}"/></Column>
+				<Column hAlign="End"><Text text="{i18n>quantity}"/></Column>
+				<Column hAlign="End"><Text text="{i18n>price}"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem>
+					<ObjectIdentifier title="{Product/Name}"/>
+					<Text text="{Quantity}"/>
+					<ObjectNumber number="{Price}" unit="{Currency}"/>
+				</ColumnListItem>
+			</items>
+		</Table>
+		<footer>
+			<OverflowToolbar>
+				<Label text="{i18n>total}"/>
+				<ObjectNumber emphasized="true" number="{Total}" unit="{Currency}"/>
+				<ToolbarSpacer/>
+				<Button
+					text="{i18n>ship}"
+					type="Emphasized"
+					visible="{= %{Status} === 'New' }"
+					press=".onAction('Ship')"/>
+				<Button
+					text="{i18n>confirmPayment}"
+					type="Emphasized"
+					visible="{= %{Status} === 'Shipped' }"
+					press=".onAction('ConfirmPayment')"/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

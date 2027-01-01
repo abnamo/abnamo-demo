@@ -1,0 +1,15 @@
+# npm start and the container take OpenUI5 from @abnamo/openui5 (server.js); the framework here is for the linter
+specVersion: "4.0"
+type: application
+metadata:
+  name: abnamo.demo
+framework:
+  name: OpenUI5
+  version: "1.154.0"
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: sap.f
+    - name: sap.tnt
+    - name: sap.ui.layout
+    - name: themelib_sap_horizon

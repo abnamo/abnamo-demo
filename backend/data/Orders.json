@@ -1,0 +1,12 @@
+[
+	{"ID": "10001", "Customer": "Around the Horn", "Address": "Tottenham Court Road 12", "PostalCode": "W1T 1AA", "City": "London", "Country": "United Kingdom", "OrderDate": "2026-11-03", "Status": "Paid", "Total": "106.00", "Currency": "EUR"},
+	{"ID": "10002", "Customer": "Bottom-Dollar Markets", "Address": "Obere Straße 57", "PostalCode": "12209", "City": "Berlin", "Country": "Germany", "OrderDate": "2026-11-05", "Status": "Paid", "Total": "942.00", "Currency": "EUR"},
+	{"ID": "10003", "Customer": "Island Trading", "Address": "Avenida de la Constitución 22", "PostalCode": "05021", "City": "Mexico City", "Country": "Mexico", "OrderDate": "2026-11-07", "Status": "Paid", "Total": "634.00", "Currency": "EUR"},
+	{"ID": "10004", "Customer": "Berglunds snabbköp", "Address": "Berguvsvägen 8", "PostalCode": "958 22", "City": "Luleå", "Country": "Sweden", "OrderDate": "2026-11-09", "Status": "Paid", "Total": "714.00", "Currency": "EUR"},
+	{"ID": "10005", "Customer": "Alfreds Futterkiste", "Address": "Kirchgasse 6", "PostalCode": "8010", "City": "Graz", "Country": "Austria", "OrderDate": "2026-11-11", "Status": "Paid", "Total": "318.00", "Currency": "EUR"},
+	{"ID": "10006", "Customer": "Tortuga Restaurante", "Address": "Tottenham Court Road 12", "PostalCode": "W1T 1AA", "City": "London", "Country": "United Kingdom", "OrderDate": "2026-11-13", "Status": "Paid", "Total": "467.00", "Currency": "EUR"},
+	{"ID": "10007", "Customer": "Alfreds Futterkiste", "Address": "Kirchgasse 6", "PostalCode": "8010", "City": "Graz", "Country": "Austria", "OrderDate": "2026-11-15", "Status": "Shipped", "Total": "1124.00", "Currency": "EUR"},
+	{"ID": "10008", "Customer": "Around the Horn", "Address": "Tottenham Court Road 12", "PostalCode": "W1T 1AA", "City": "London", "Country": "United Kingdom", "OrderDate": "2026-11-17", "Status": "Shipped", "Total": "450.00", "Currency": "EUR"},
+	{"ID": "10009", "Customer": "Tortuga Restaurante", "Address": "Tottenham Court Road 12", "PostalCode": "W1T 1AA", "City": "London", "Country": "United Kingdom", "OrderDate": "2026-11-19", "Status": "New", "Total": "840.00", "Currency": "EUR"},
+	{"ID": "10010", "Customer": "Berglunds snabbköp", "Address": "Berguvsvägen 8", "PostalCode": "958 22", "City": "Luleå", "Country": "Sweden", "OrderDate": "2026-11-21", "Status": "New", "Total": "690.00", "Currency": "EUR"}
+]

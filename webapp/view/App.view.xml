@@ -1,0 +1,19 @@
+<mvc:View
+	controllerName="abnamo.demo.controller.App"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:tnt="sap.tnt"
+	displayBlock="true">
+	<tnt:ToolPage>
+		<tnt:header>
+			<f:ShellBar
+				title="{i18n>title}"
+				showNavButton="{= !${page>/home} }"
+				navButtonPressed=".onBack"/>
+		</tnt:header>
+		<tnt:mainContents>
+			<App id="pages"/>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</mvc:View>

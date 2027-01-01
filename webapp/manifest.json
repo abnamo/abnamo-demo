@@ -1,0 +1,156 @@
+{
+	"_version": "2.0.0",
+	"sap.app": {
+		"id": "abnamo.demo",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [""],
+			"fallbackLocale": ""
+		},
+		"title": "{{title}}",
+		"description": "{{description}}",
+		"applicationVersion": {
+			"version": "0.1.0"
+		},
+		"dataSources": {
+			"shop": {
+				"uri": "/odata/shop/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "sap-icon://home"
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "abnamo.demo.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.154.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.f": {},
+				"sap.tnt": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "abnamo.demo.i18n.i18n",
+					"supportedLocales": [""],
+					"fallbackLocale": ""
+				}
+			},
+			"": {
+				"dataSource": "shop",
+				"preload": true,
+				"settings": {
+					"autoExpandSelect": true,
+					"operationMode": "Server",
+					"earlyRequests": true
+				}
+			}
+		},
+		"componentUsages": {
+			"shop": {
+				"name": "abnamo.demo.shop",
+				"lazy": false
+			},
+			"orders": {
+				"name": "abnamo.demo.orders",
+				"lazy": false
+			},
+			"products": {
+				"name": "abnamo.demo.products",
+				"lazy": false
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"type": "View",
+				"viewType": "XML",
+				"path": "abnamo.demo.view",
+				"controlId": "pages",
+				"controlAggregation": "pages"
+			},
+			"routes": [
+				{
+					"name": "home",
+					"pattern": "",
+					"target": "home"
+				},
+				{
+					"name": "shop",
+					"pattern": "shop",
+					"target": {
+						"name": "shop",
+						"prefix": "shop"
+					}
+				},
+				{
+					"name": "orders",
+					"pattern": "orders",
+					"target": {
+						"name": "orders",
+						"prefix": "orders"
+					}
+				},
+				{
+					"name": "products",
+					"pattern": "products",
+					"target": {
+						"name": "products",
+						"prefix": "products"
+					}
+				}
+			],
+			"targets": {
+				"home": {
+					"id": "home",
+					"name": "Home",
+					"title": "{i18n>title}"
+				},
+				"shop": {
+					"type": "Component",
+					"usage": "shop",
+					"id": "shop",
+					"title": "{i18n>shop}"
+				},
+				"orders": {
+					"type": "Component",
+					"usage": "orders",
+					"id": "orders",
+					"title": "{i18n>orders}"
+				},
+				"products": {
+					"type": "Component",
+					"usage": "products",
+					"id": "products",
+					"title": "{i18n>products}"
+				}
+			}
+		}
+	}
+}
