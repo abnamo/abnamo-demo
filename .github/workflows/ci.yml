@@ -34,6 +34,6 @@ jobs:
       - name: It serves the start page, OpenUI5 and the backend
         run: |
           docker run -d -p 8080:8080 abnamo-demo
-          curl -sSfL --retry 10 --retry-connrefused -o /dev/null http://localhost:8080/
+          curl -sSfL --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8080/
           curl -sSf -o /dev/null http://localhost:8080/resources/sap-ui-core.js
           curl -sSf 'http://localhost:8080/odata/shop/Products?sap-client=1' | jq -e '.value | length > 0'
