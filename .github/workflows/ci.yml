@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t abnamo-demo .
+      - name: It serves the start page, OpenUI5 and the backend
+        run: |
+          docker run -d -p 8080:8080 abnamo-demo
+          curl -sSfL --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:8080/
+          curl -sSf -o /dev/null http://localhost:8080/resources/sap-ui-core.js
+          curl -sSf 'http://localhost:8080/odata/shop/Products?sap-client=1' | jq -e '.value | length > 0'

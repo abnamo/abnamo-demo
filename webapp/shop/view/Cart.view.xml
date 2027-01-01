@@ -1,0 +1,83 @@
+<mvc:View
+	controllerName="abnamo.demo.shop.controller.Cart"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc"
+	core:require="{ Currency: 'sap/ui/model/type/Currency' }"
+	displayBlock="true">
+	<Page
+		title="{i18n>cart}"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+		<Table
+			items="{cart>/items}"
+			mode="Delete"
+			delete=".onDelete"
+			noDataText="{i18n>emptyCart}">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>products}"/>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>product}"/></Column>
+				<Column hAlign="End"><Text text="{i18n>price}"/></Column>
+				<Column hAlign="End" width="10rem"><Text text="{i18n>quantity}"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem vAlign="Middle">
+					<ObjectIdentifier title="{cart>Name}"/>
+					<ObjectNumber number="{cart>Price}" unit="{cart>Currency}"/>
+					<StepInput value="{cart>Quantity}" min="1" change=".onQuantity"/>
+				</ColumnListItem>
+			</items>
+		</Table>
+		<Panel headerText="{i18n>delivery}" class="sapUiMediumMarginTop">
+			<form:Form editable="true">
+				<form:layout>
+					<form:ColumnLayout columnsM="2" columnsL="3" columnsXL="4"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer>
+						<form:formElements>
+							<form:FormElement label="{i18n>customer}">
+								<Input value="{cart>/delivery/Customer}" valueLiveUpdate="true" required="true"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>address}">
+								<Input value="{cart>/delivery/Address}" valueLiveUpdate="true" required="true"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>postalCode}">
+								<Input value="{cart>/delivery/PostalCode}" valueLiveUpdate="true" required="true"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>city}">
+								<Input value="{cart>/delivery/City}" valueLiveUpdate="true" required="true"/>
+							</form:FormElement>
+							<form:FormElement label="{i18n>country}">
+								<Input value="{cart>/delivery/Country}" valueLiveUpdate="true" required="true"/>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</Panel>
+		<footer>
+			<OverflowToolbar>
+				<Label text="{i18n>total}"/>
+				<ObjectNumber
+					emphasized="true"
+					number="{
+						parts: ['cart>/total', 'cart>/items/0/Currency'],
+						type: 'Currency',
+						formatOptions: { showMeasure: false }
+					}"
+					unit="{cart>/items/0/Currency}"/>
+				<ToolbarSpacer/>
+				<Button
+					text="{i18n>placeOrder}"
+					type="Emphasized"
+					enabled="{= ${cart>/count} > 0 &amp;&amp; !!${cart>/delivery/Customer} &amp;&amp; !!${cart>/delivery/Address} &amp;&amp; !!${cart>/delivery/PostalCode} &amp;&amp; !!${cart>/delivery/City} &amp;&amp; !!${cart>/delivery/Country} }"
+					press=".onPlaceOrder"/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

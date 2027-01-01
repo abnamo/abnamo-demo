@@ -1,0 +1,98 @@
+{
+	"_version": "2.0.0",
+	"sap.app": {
+		"id": "abnamo.demo.products",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [""],
+			"fallbackLocale": ""
+		},
+		"title": "{{title}}",
+		"description": "{{description}}",
+		"applicationVersion": {
+			"version": "0.1.0"
+		},
+		"dataSources": {
+			"shop": {
+				"uri": "/odata/shop/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "sap-icon://product"
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "abnamo.demo.products.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.154.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "abnamo.demo.products.i18n.i18n",
+					"supportedLocales": [""],
+					"fallbackLocale": ""
+				}
+			},
+			"": {
+				"dataSource": "shop",
+				"preload": true,
+				"settings": {
+					"autoExpandSelect": true,
+					"operationMode": "Server",
+					"earlyRequests": true
+				}
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"type": "View",
+				"viewType": "XML",
+				"path": "abnamo.demo.products.view",
+				"controlId": "pages",
+				"controlAggregation": "pages"
+			},
+			"routes": [
+				{
+					"name": "products",
+					"pattern": "",
+					"target": "products"
+				}
+			],
+			"targets": {
+				"products": {
+					"id": "products",
+					"name": "Products",
+					"title": "{i18n>title}"
+				}
+			}
+		}
+	}
+}

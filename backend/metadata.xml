@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+	<edmx:DataServices>
+		<Schema Namespace="shop" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+			<EntityContainer Name="EntityContainer">
+				<EntitySet Name="Products" EntityType="shop.Product"/>
+				<EntitySet Name="Orders" EntityType="shop.Order">
+					<NavigationPropertyBinding Path="Items" Target="OrderItems"/>
+				</EntitySet>
+				<EntitySet Name="OrderItems" EntityType="shop.OrderItem">
+					<NavigationPropertyBinding Path="Order" Target="Orders"/>
+					<NavigationPropertyBinding Path="Product" Target="Products"/>
+				</EntitySet>
+			</EntityContainer>
+			<EntityType Name="Product">
+				<Key><PropertyRef Name="ID"/></Key>
+				<Property Name="ID" Type="Edm.String" Nullable="false"/>
+				<Property Name="Name" Type="Edm.String" Nullable="false"/>
+				<Property Name="Category" Type="Edm.String" Nullable="false"/>
+				<Property Name="Supplier" Type="Edm.String" Nullable="false"/>
+				<Property Name="Price" Type="Edm.Decimal" Precision="12" Scale="2" Nullable="false"/>
+				<Property Name="Currency" Type="Edm.String" MaxLength="3" Nullable="false"/>
+				<Property Name="Stock" Type="Edm.Int32" Nullable="false"/>
+			</EntityType>
+			<EntityType Name="Order">
+				<Key><PropertyRef Name="ID"/></Key>
+				<Property Name="ID" Type="Edm.String" Nullable="false"/>
+				<Property Name="Customer" Type="Edm.String" Nullable="false"/>
+				<Property Name="Address" Type="Edm.String" Nullable="false"/>
+				<Property Name="PostalCode" Type="Edm.String" Nullable="false"/>
+				<Property Name="City" Type="Edm.String" Nullable="false"/>
+				<Property Name="Country" Type="Edm.String" Nullable="false"/>
+				<Property Name="OrderDate" Type="Edm.Date" Nullable="false"/>
+				<Property Name="Status" Type="Edm.String" Nullable="false"/>
+				<Property Name="Total" Type="Edm.Decimal" Precision="12" Scale="2" Nullable="false"/>
+				<Property Name="Currency" Type="Edm.String" MaxLength="3" Nullable="false"/>
+				<NavigationProperty Name="Items" Type="Collection(shop.OrderItem)" Partner="Order"/>
+			</EntityType>
+			<EntityType Name="OrderItem">
+				<Key><PropertyRef Name="OrderID"/><PropertyRef Name="ProductID"/></Key>
+				<Property Name="OrderID" Type="Edm.String" Nullable="false"/>
+				<Property Name="ProductID" Type="Edm.String" Nullable="false"/>
+				<Property Name="Quantity" Type="Edm.Int32" Nullable="false"/>
+				<Property Name="Price" Type="Edm.Decimal" Precision="12" Scale="2" Nullable="false"/>
+				<Property Name="Currency" Type="Edm.String" MaxLength="3" Nullable="false"/>
+				<NavigationProperty Name="Order" Type="shop.Order" Nullable="false" Partner="Items">
+					<ReferentialConstraint Property="OrderID" ReferencedProperty="ID"/>
+				</NavigationProperty>
+				<NavigationProperty Name="Product" Type="shop.Product" Nullable="false">
+					<ReferentialConstraint Property="ProductID" ReferencedProperty="ID"/>
+				</NavigationProperty>
+			</EntityType>
+			<Action Name="Reorder" IsBound="true" EntitySetPath="Product">
+				<Parameter Name="Product" Type="shop.Product" Nullable="false"/>
+				<Parameter Name="Quantity" Type="Edm.Int32" Nullable="false"/>
+				<ReturnType Type="shop.Product"/>
+			</Action>
+			<Action Name="Ship" IsBound="true" EntitySetPath="Order">
+				<Parameter Name="Order" Type="shop.Order" Nullable="false"/>
+				<ReturnType Type="shop.Order"/>
+			</Action>
+			<Action Name="ConfirmPayment" IsBound="true" EntitySetPath="Order">
+				<Parameter Name="Order" Type="shop.Order" Nullable="false"/>
+				<ReturnType Type="shop.Order"/>
+			</Action>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

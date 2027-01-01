@@ -1,0 +1,38 @@
+<mvc:View
+	controllerName="abnamo.demo.orders.controller.Orders"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+	<Page
+		title="{i18n>title}"
+		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+		<Table
+			id="orders"
+			sticky="HeaderToolbar,ColumnHeaders"
+			items="{ path: '/Orders', sorter: { path: 'ID', descending: true } }">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>orders}"/>
+					<ToolbarSpacer/>
+					<SearchField width="18rem" placeholder="{i18n>search}" search=".onSearch"/>
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>order}"/></Column>
+				<Column><Text text="{i18n>customer}"/></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>orderDate}"/></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>status}"/></Column>
+				<Column hAlign="End"><Text text="{i18n>total}"/></Column>
+			</columns>
+			<items>
+				<ColumnListItem type="Navigation" press=".onOrder" vAlign="Middle">
+					<ObjectIdentifier title="{ID}"/>
+					<Text text="{Customer}"/>
+					<Text text="{OrderDate}"/>
+					<ObjectStatus text="{Status}" state="{= %{Status} === 'Paid' ? 'Success' : %{Status} === 'Shipped' ? 'Information' : 'None' }"/>
+					<ObjectNumber number="{Total}" unit="{Currency}"/>
+				</ColumnListItem>
+			</items>
+		</Table>
+	</Page>
+</mvc:View>
