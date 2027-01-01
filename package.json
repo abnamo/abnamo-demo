@@ -28,7 +28,7 @@
     "magic-string": "^1.5.4",
     "monocart-coverage-reports": "3.3.3",
     "playwright-bdd": "10.0.0",
-    "ui5-playwright-gherkin": "^0.3.17"
+    "ui5-playwright-gherkin": "^0.3.18"
   },
   "engines": {
     "node": ">=26"

@@ -101,7 +101,7 @@
 				"order": {
 					"id": "order",
 					"name": "Order",
-					"title": "{i18n>order}"
+					"title": "{i18n>order} {ID}"
 				}
 			}
 		}

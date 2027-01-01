@@ -1,12 +1,12 @@
 <mvc:View
 	controllerName="abnamo.demo.products.controller.Products"
 	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
 	xmlns:mvc="sap.ui.core.mvc"
 	displayBlock="true">
-	<Page
-		title="{i18n>title}"
-		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
-		<IconTabBar expandable="false" select=".onFilter">
+	<Page showHeader="false">
+		<core:InvisibleText id="label" text="{i18n>title}"/>
+		<IconTabBar class="sapUiNoContentPadding" expandable="false" select=".onFilter">
 			<items>
 				<IconTabFilter key="all" text="{i18n>all}" showAll="true"
 					count="{ path: '/Products/$count' }"/>
@@ -21,13 +21,13 @@
 			<content>
 				<Table
 					id="products"
+					ariaLabelledBy="label"
 					mode="MultiSelect"
 					sticky="HeaderToolbar,ColumnHeaders"
 					selectionChange=".onSelectionChange"
 					items="{ path: '/Products', sorter: { path: 'Name' } }">
 					<headerToolbar>
 						<OverflowToolbar>
-							<Title text="{i18n>products}"/>
 							<ToolbarSpacer/>
 							<Button id="reorder" text="{i18n>reorder}" enabled="false" press=".onReorder"/>
 						</OverflowToolbar>
