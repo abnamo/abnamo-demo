@@ -12,6 +12,7 @@ sap.ui.define([
 
 			this.router = this.getOwnerComponent().getRouter();
 			this.router.attachRouteMatched((event) => page.setProperty("/home", event.getParameter("name") === "home"));
+			this.router.attachTitleChanged((event) => page.setProperty("/title", event.getParameter("title")));
 		},
 
 		onBack() {

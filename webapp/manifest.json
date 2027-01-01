@@ -93,7 +93,8 @@
 				"viewType": "XML",
 				"path": "abnamo.demo.view",
 				"controlId": "pages",
-				"controlAggregation": "pages"
+				"controlAggregation": "pages",
+				"propagateTitle": true
 			},
 			"routes": [
 				{

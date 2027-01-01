@@ -1,19 +1,18 @@
 <mvc:View
 	controllerName="abnamo.demo.orders.controller.Orders"
 	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
 	xmlns:mvc="sap.ui.core.mvc"
 	displayBlock="true">
-	<Page
-		title="{i18n>title}"
-		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+	<Page showHeader="false">
+		<core:InvisibleText id="label" text="{i18n>title}"/>
 		<Table
 			id="orders"
+			ariaLabelledBy="label"
 			sticky="HeaderToolbar,ColumnHeaders"
 			items="{ path: '/Orders', sorter: { path: 'ID', descending: true } }">
 			<headerToolbar>
 				<OverflowToolbar>
-					<Title text="{i18n>orders}"/>
-					<ToolbarSpacer/>
 					<SearchField width="18rem" placeholder="{i18n>search}" search=".onSearch"/>
 				</OverflowToolbar>
 			</headerToolbar>

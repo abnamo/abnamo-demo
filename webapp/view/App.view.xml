@@ -8,7 +8,7 @@
 	<tnt:ToolPage>
 		<tnt:header>
 			<f:ShellBar
-				title="{i18n>title}"
+				title="{page>/title}"
 				showNavButton="{= !${page>/home} }"
 				navButtonPressed=".onBack"/>
 		</tnt:header>

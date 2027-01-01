@@ -6,9 +6,7 @@
 	xmlns:mvc="sap.ui.core.mvc"
 	core:require="{ Currency: 'sap/ui/model/type/Currency' }"
 	displayBlock="true">
-	<Page
-		title="{i18n>cart}"
-		class="sapUiResponsivePadding--header sapUiResponsivePadding--content sapUiResponsivePadding--footer">
+	<Page showHeader="false">
 		<Table
 			items="{cart>/items}"
 			mode="Delete"
