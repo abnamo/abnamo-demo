@@ -1,14 +1,21 @@
 Feature: Start page
 
-	Scenario: Go to an app and back
+	Scenario: Go to an app
 		Given I open the site "Start Page"
-		Then I should see the link "Orders"
 		When I press the link "Orders"
 		Then I should see 10 rows
-		When I press the row "10010"
+
+	Scenario: Back from an order to the list
+		Given I open the site "Start Page"
+		When I press the link "Orders"
+		And I press the row "10010"
 		And I press the button "Back"
 		Then I should see 10 rows
-		When I press the button "Back"
+
+	Scenario: Back from an app to the start page
+		Given I open the site "Start Page"
+		When I press the link "Orders"
+		And I press the button "Back"
 		Then I should see the link "Shop"
 		And no errors occurred
 
