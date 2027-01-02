@@ -1,7 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 import { defineUi5BddConfig } from "ui5-playwright-gherkin";
+import { readFileSync } from "node:fs";
+import YAML from "yaml";
 
 const CI = !!process.env.CI;
+const { sites } = YAML.parse(readFileSync("defaults.yml", "utf8"));
 const server = (port, apps = "") => ({
 	command: `node server.js ${apps}`,
 	url: `http://localhost:${port}/odata/shop/$metadata`,
@@ -11,7 +14,7 @@ const server = (port, apps = "") => ({
 });
 
 export default defineConfig({
-	testDir: defineUi5BddConfig({ features: "features/*.feature", steps: "steps/*.js" }),
+	testDir: defineUi5BddConfig({ features: "features/*.feature", steps: "steps/*.js", reuseContext: true }),
 	fullyParallel: true,
 	forbidOnly: CI,
 	reporter: CI ? [["github"], ["list"]] : [["list"], ["json", { outputFile: "test-results/results.json" }]],
@@ -22,13 +25,7 @@ export default defineConfig({
 		ui5Language: "EN",
 		ui5AnimationMode: "none",
 		ui5MockTenant: true, // each scenario has its own data
-		ui5Sites: {
-			"Start Page": "/",
-			"Shop": "/#/shop",
-			"Orders": "/#/orders",
-			"Order": "/#/orders&/orders/{0}",
-			"Products": "/#/products"
-		}
+		ui5Sites: sites
 	},
 	projects: [
 		{ name: "as written", use: { baseURL: "http://localhost:8081" } },

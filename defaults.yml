@@ -1,0 +1,11 @@
+# The sites scenarios open by name. playwright.config.js reads them, and so does Abnamo.
+environments:
+  local:
+    url: http://localhost:8080/
+language: EN
+sites:
+  Start Page: /
+  Shop: /#/shop
+  Orders: /#/orders
+  Order: /#/orders&/orders/{0}
+  Products: /#/products
