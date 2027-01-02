@@ -33,7 +33,8 @@ Feature: Order to cash
 
 	Scenario: The customer pays
 		Given I navigate to the site "Orders"
-		When I press the row "10011"
+		When I press the button "Back"
+		And I press the row "10011"
 		And I press the button "Confirm Payment"
 		Then I should see the text "Paid"
 		And I should not see the button "Confirm Payment"
